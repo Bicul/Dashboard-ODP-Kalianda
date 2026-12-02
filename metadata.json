@@ -1,0 +1,6 @@
+{
+  "name": "Dashboard Analisis ODP Biznet",
+  "description": "Platform modern untuk analisis utilisasi port ODP, manajemen data pelanggan fiber optik, dan sinkronisasi Fetch API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

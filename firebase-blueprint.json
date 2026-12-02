@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Akun pengguna aplikasi Dashboard ODP Biznet beserta peran akses (admin atau karyawan).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID pengguna.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Alamat email Google terverifikasi pengguna.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nama tampilan pengguna.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "karyawan"],
+          "description": "Peran akses: admin (akses penuh) atau karyawan (hanya lihat)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan akun (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir (server timestamp)."
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AppSyncConfig": {
+      "title": "AppSyncConfig",
+      "description": "Konfigurasi URL sumber Google Sheet untuk sinkronisasi bersama Admin dan Karyawan.",
+      "type": "object",
+      "properties": {
+        "dataSourceUrl": {
+          "type": "string",
+          "description": "URL Web App Google Apps Script untuk Fetch GET.",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID admin yang terakhir memperbarui konfigurasi.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan konfigurasi (server timestamp)."
+        }
+      },
+      "required": ["dataSourceUrl", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Profil dan peran akses (admin atau karyawan) tiap pengguna."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppSyncConfig" },
+      "description": "Pengaturan URL Google Sheet bersama yang hanya dapat diubah oleh Admin."
+    }
+  }
+}
